@@ -45,7 +45,7 @@ export function HomeHero() {
       <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <p className="inline-flex rounded-full bg-[#123a9c] px-4 py-1.5 text-[0.9rem] font-semibold text-white">
-            San Francisco Bay Area IT partner since {company.founded}
+            San Francisco IT Partner Since {company.founded}
           </p>
           <h1
             id="hero-heading"
