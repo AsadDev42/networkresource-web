@@ -67,7 +67,7 @@ const jsonLd = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-theme="light" suppressHydrationWarning className={`${sora.variable} ${manrope.variable} ${exo.variable} antialiased`}>
-      <body className="min-h-dvh">
+      <body className="min-h-dvh max-md:pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInitScript}
         </Script>

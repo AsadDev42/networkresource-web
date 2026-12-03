@@ -158,7 +158,7 @@ export function ChatWidget() {
       aria-labelledby={titleId}
       data-lenis-prevent
       className={cx(
-        "fixed bottom-4 right-4 z-[60] flex max-h-[min(36rem,calc(100svh-6rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[20px] border border-bone-50/10 bg-ink-900 shadow-[0_24px_60px_-24px_rgba(10,16,32,0.45)] transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-out-expo)] sm:bottom-6 sm:right-6",
+        "fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-4 z-[60] flex max-h-[min(36rem,calc(100svh-6rem))] w-[min(23rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-[20px] border border-bone-50/10 bg-ink-900 shadow-[0_24px_60px_-24px_rgba(10,16,32,0.45)] transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-out-expo)] max-md:max-h-[calc(100svh-11rem)] sm:right-6 md:bottom-6",
         open ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0",
       )}
     >

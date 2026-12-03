@@ -151,10 +151,10 @@ export function Header() {
             type="button"
             onClick={() => openChat()}
             aria-label="Chat with us"
-            className="relative z-10 inline-flex size-11 items-center justify-center gap-2 rounded-full border border-[#123a9c]/35 text-[0.875rem] font-semibold text-blue-300 transition-colors hover:border-[#123a9c] hover:bg-[#123a9c] hover:text-white sm:size-auto sm:min-h-11 sm:px-5"
+            className="relative z-10 hidden min-h-11 items-center justify-center gap-2 rounded-full border border-[#123a9c]/35 px-5 text-[0.875rem] font-semibold text-blue-300 transition-colors hover:border-[#123a9c] hover:bg-[#123a9c] hover:text-white md:inline-flex"
           >
             <ChatIcon className="size-[18px]" />
-            <span className="hidden sm:inline">Chat</span>
+            Chat
           </button>
           <Link
             href="/request-a-quote"
@@ -234,6 +234,30 @@ export function Header() {
             </a>
           </div>
         </nav>
+      </div>
+
+      {/* Phones: the header has no room for both buttons beside the logo, so Chat and
+          Request a consultation sit side by side in a bar pinned to the bottom of the screen. */}
+      <div
+        className={cx(
+          "fixed inset-x-0 bottom-0 grid grid-cols-[auto_1fr] gap-3 border-t border-bone-50/[0.08] bg-ink-950/95 px-[var(--gutter)] pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden",
+          mobileOpen && "hidden",
+        )}
+      >
+        <button
+          type="button"
+          onClick={() => openChat()}
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#123a9c]/35 px-5 text-[0.95rem] font-semibold text-blue-300 transition-colors active:bg-[#123a9c] active:text-white min-[380px]:px-6"
+        >
+          <ChatIcon className="size-[18px] max-[359px]:hidden" />
+          Chat
+        </button>
+        <Link
+          href="/request-a-quote"
+          className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-signal-500 px-3 text-[0.9rem] font-semibold text-white transition-colors active:bg-signal-600 min-[380px]:text-[0.95rem]"
+        >
+          Request a consultation
+        </Link>
       </div>
     </header>
   );
