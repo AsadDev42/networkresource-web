@@ -31,6 +31,8 @@ jobs:
           GITHUB_PAGES: "true"
           # Optional: a JSON form endpoint for the quote form (Formspree etc.), set as a repository variable.
           NEXT_PUBLIC_QUOTE_ENDPOINT: ${{ vars.QUOTE_ENDPOINT }}
+          # Live chat: "propertyId/widgetId" from the tawk.to dashboard (Administration > Chat widget)
+          NEXT_PUBLIC_TAWK_ID: ${{ vars.TAWK_ID }}
       # Pages would otherwise run Jekyll, which skips folders starting with "_" such as _next.
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3

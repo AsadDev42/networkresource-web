@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import heroPhoto from "@/assets/hero-support.jpg";
 import { company, coreServices } from "@/content/site";
-import { ArrowIcon, Button } from "@/components/ui/primitives";
+import { ArrowIcon } from "@/components/ui/primitives";
 
 const ICONS: Record<(typeof coreServices)[number]["key"], React.ReactNode> = {
   managed: (
@@ -44,8 +44,7 @@ export function HomeHero() {
     <section className="relative bg-ink-950 pb-16 pt-[calc(var(--header-h)+2.5rem)] md:pb-20 lg:pt-[calc(var(--header-h)+3.5rem)]" aria-labelledby="hero-heading">
       <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <p className="flex items-center gap-3 text-[0.95rem] font-semibold text-bone-50">
-            <span className="h-5 w-1 rounded-full bg-signal-500" aria-hidden="true" />
+          <p className="inline-flex rounded-full bg-[#123a9c] px-4 py-1.5 text-[0.9rem] font-semibold text-white">
             San Francisco Bay Area IT partner since {company.founded}
           </p>
           <h1
@@ -60,18 +59,36 @@ export function HomeHero() {
             Practical, responsive IT support, cybersecurity and network engineering for small and midsize businesses and
             property management teams across the San Francisco Bay Area.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Button href="/request-a-quote">Request a consultation</Button>
-            <a
-              href={`tel:${company.phones.tollFree.tel}`}
-              className="inline-flex items-center gap-2 font-semibold text-bone-50 underline decoration-current/25 underline-offset-[6px] transition-[text-decoration-color] hover:decoration-current"
-            >
+          {/* Free network assessment offer (was a separate section lower on the page) */}
+          <Link
+            href="/request-a-quote?topic=assessment"
+            className="group mt-9 flex max-w-[34rem] items-center gap-4 rounded-[18px] border border-bone-50/10 bg-ink-900 p-4 pr-5 transition-[border-color,box-shadow] duration-300 hover:border-[#123a9c]/50 hover:shadow-[0_16px_32px_-22px_rgba(18,58,156,0.5)] sm:gap-5"
+          >
+            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-signal-500 text-white">
+              <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 4h6v3H9zM9 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H15" />
+                <path d="m8.5 13.5 2.5 2.5 4.5-4.5" />
+              </svg>
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-display text-[1.08rem] font-semibold tracking-[-0.02em] text-bone-50">Free network assessment</span>
+              <span className="mt-0.5 block text-[0.92rem] leading-snug text-mist-400">
+                Find out where your network stands and what a flat monthly fee covers.
+              </span>
+            </span>
+            <span className="hidden shrink-0 items-center gap-1.5 text-[0.9rem] font-semibold text-signal-500 sm:inline-flex">
+              Book it
+              <ArrowIcon className="transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+            <ArrowIcon className="shrink-0 text-signal-500 sm:hidden" />
+          </Link>
+          <p className="mt-8 flex flex-wrap gap-x-5 gap-y-1 text-[0.95rem] text-mist-400">
+            <a href={`tel:${company.phones.tollFree.tel}`} className="font-semibold text-bone-50 hover:text-blue-300">
               Call {company.phones.tollFree.display}
             </a>
-          </div>
-          <p className="mt-10 text-[0.95rem] text-mist-400">
-            <span className="font-semibold text-bone-50">Offices in </span>
-            {REGIONS.slice(0, -1).join(", ")} and {REGIONS[REGIONS.length - 1]}
+            <span>
+              Offices in {REGIONS.slice(0, -1).join(", ")} and {REGIONS[REGIONS.length - 1]}
+            </span>
           </p>
         </div>
 
@@ -107,21 +124,26 @@ export function HomeHero() {
             <li key={s.key}>
               <Link
                 href={s.href}
-                className="group flex h-full items-center gap-4 rounded-[18px] border border-bone-50/10 bg-ink-900 p-4 shadow-[0_1px_2px_rgba(10,16,32,0.04)] transition-[border-color,box-shadow,transform] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:border-blue-400/60 hover:shadow-[0_18px_36px_-22px_rgba(18,58,156,0.45)] focus-visible:-translate-y-1 sm:flex-col sm:items-stretch sm:gap-0 sm:p-5"
+                className="group relative flex h-full items-center gap-4 overflow-hidden rounded-[16px] border border-bone-50/10 bg-ink-900 p-4 transition-[border-color,box-shadow,transform] duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-0.5 hover:border-[#123a9c]/45 hover:shadow-[0_16px_32px_-22px_rgba(18,58,156,0.5)] focus-visible:-translate-y-0.5 sm:flex-col sm:items-start sm:gap-0 sm:p-5"
               >
-                <span className="flex shrink-0 items-center justify-between">
-                  <span className="grid size-11 place-items-center rounded-xl bg-[#123a9c] text-white transition-colors duration-300 group-hover:bg-signal-500">
-                    <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      {ICONS[s.key]}
-                    </svg>
+                {/* brand-blue rule that grows along the bottom edge on hover */}
+                <span
+                  className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[#123a9c] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
+                  aria-hidden="true"
+                />
+                <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-blue-500/10 text-blue-300 transition-colors duration-300 group-hover:bg-[#123a9c] group-hover:text-white">
+                  <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    {ICONS[s.key]}
+                  </svg>
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col sm:mt-5">
+                  <span className="flex items-center justify-between gap-2 font-display text-[1.02rem] font-semibold leading-snug tracking-[-0.02em] text-bone-50 sm:text-[1.08rem]">
+                    {s.title}
+                    <ArrowIcon className="hidden shrink-0 text-mist-500 transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:text-[#123a9c] sm:block" />
                   </span>
-                  <ArrowIcon className="hidden text-mist-500 transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-signal-500 sm:block" />
+                  <span className="mt-1 text-[0.875rem] leading-snug text-mist-400 sm:mt-1.5">{s.line}</span>
                 </span>
-                <span className="flex min-w-0 flex-1 flex-col sm:mt-6">
-                  <span className="font-display text-[1.05rem] font-semibold leading-snug tracking-[-0.02em] text-bone-50 sm:text-[1.12rem]">{s.title}</span>
-                  <span className="mt-1 text-[0.88rem] leading-snug text-mist-400 sm:mt-1.5 sm:text-[0.9rem]">{s.line}</span>
-                </span>
-                <ArrowIcon className="shrink-0 text-mist-500 transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:text-signal-500 sm:hidden" />
+                <ArrowIcon className="shrink-0 text-mist-500 sm:hidden" />
               </Link>
             </li>
           ))}

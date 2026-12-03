@@ -116,21 +116,19 @@ type LogoProps = {
   className?: string;
   variant?: "color" | "reversed";
   tagline?: boolean;
-  size?: "sm" | "lg";
+  size?: "sm" | "md" | "lg";
 };
+
+const MARK = { sm: "h-9 w-auto", md: "h-9 w-auto sm:h-10 lg:h-[3.25rem]", lg: "h-16 w-auto sm:h-20" };
+const WORD = { sm: "text-[1.32rem]", md: "text-[1.3rem] sm:text-[1.5rem] lg:text-[1.95rem]", lg: "text-[2.1rem] sm:text-[2.8rem]" };
 
 export function Logo({ className, variant = "reversed", tagline = false, size = "sm" }: LogoProps) {
   const reversed = variant === "reversed";
   return (
-    <span className={cx("inline-flex items-center", size === "sm" ? "gap-2.5" : "gap-4", className)}>
-      <LogoMark className={size === "sm" ? "h-9 w-auto" : "h-16 w-auto sm:h-20"} />
+    <span className={cx("inline-flex items-center", size === "sm" ? "gap-2.5" : size === "md" ? "gap-2.5 lg:gap-3" : "gap-4", className)}>
+      <LogoMark className={MARK[size]} />
       <span className="flex flex-col">
-        <span
-          className={cx(
-            "font-[family-name:var(--font-wordmark)] font-semibold leading-none tracking-[-0.025em]",
-            size === "sm" ? "text-[1.32rem]" : "text-[2.1rem] sm:text-[2.8rem]",
-          )}
-        >
+        <span className={cx("font-[family-name:var(--font-wordmark)] font-semibold leading-none tracking-[-0.025em]", WORD[size])}>
           <span className={reversed ? "text-[var(--logo-network)]" : "text-brand-blue"}>network</span>
           <span className="text-brand-red">resource</span>
         </span>

@@ -18,6 +18,7 @@ const SERVICES = [
 ];
 
 const TOPIC_MAP: Record<string, string> = {
+  assessment: "Free network assessment",
   "client-list": "Partial client list",
   remote: "NR Remote plan",
   complete: "NR Complete plan",

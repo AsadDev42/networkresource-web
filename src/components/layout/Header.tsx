@@ -7,6 +7,7 @@ import { navigation, company } from "@/content/site";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { ArrowIcon, cx } from "@/components/ui/primitives";
+import { ChatIcon, openChat } from "@/components/chat/ChatWidget";
 
 export function Header() {
   const pathname = usePathname();
@@ -65,30 +66,13 @@ export function Header() {
         scrolled || mobileOpen ? "border-b border-bone-50/[0.07] bg-ink-950/95" : "border-b border-transparent",
       )}
     >
-      {/* Contact bar from the original site and the client's mockup */}
-      <div className="hidden h-[var(--bar-h)] bg-[#0b1d4a] text-[0.8125rem] text-white/85 md:block">
-        <div className="container-x flex h-full items-center justify-between gap-6">
-          <p className="flex min-w-0 items-center gap-2 truncate">
-            <span className="size-1.5 shrink-0 rounded-full bg-signal-500" aria-hidden="true" />
-            <span className="truncate">San Francisco Bay Area business &amp; property management IT · Onsite &amp; remote support</span>
-          </p>
-          <div className="flex shrink-0 items-center gap-6">
-            <a href={`mailto:${company.emails[0].address}`} className="hidden transition-colors hover:text-white lg:inline">
-              {company.emails[0].address}
-            </a>
-            <a href={`tel:${company.phones.tollFree.tel}`} className="font-semibold text-white transition-colors hover:text-white/80">
-              {company.phones.tollFree.display}
-            </a>
-          </div>
-        </div>
-      </div>
-      <div className="container-x flex h-[var(--nav-h)] items-center justify-between gap-6">
+      <div className="container-x flex h-[var(--nav-h)] items-center justify-between gap-4">
         <Link href="/" className="relative z-10 shrink-0 text-bone-50" aria-label="Network Resource home">
-          <Logo />
+          <Logo size="md" />
         </Link>
 
-        <nav ref={navRef} aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+        <nav ref={navRef} aria-label="Main" className="hidden xl:block">
+          <ul className="flex items-center">
             {navigation.map((group) => {
               const menuId = `${baseId}-${group.label}`;
               const open = openMenu === group.label;
@@ -99,7 +83,7 @@ export function Header() {
                       href={group.href}
                       aria-current={isActive(group.href) ? "page" : undefined}
                       className={cx(
-                        "rounded-full px-4 py-2 text-[0.9rem] transition-colors",
+                        "whitespace-nowrap rounded-full px-3 py-2 text-[0.9rem] transition-colors",
                         isActive(group.href) ? "text-bone-50" : "text-mist-300 hover:text-bone-50",
                       )}
                     >
@@ -121,7 +105,7 @@ export function Header() {
                     aria-controls={menuId}
                     onClick={() => setOpenMenu(open ? null : group.label)}
                     className={cx(
-                      "flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.9rem] transition-colors",
+                      "flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[0.9rem] transition-colors",
                       isActive(group.href) || open ? "text-bone-50" : "text-mist-300 hover:text-bone-50",
                     )}
                   >
@@ -161,16 +145,26 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle className="relative z-10" />
+          <ThemeToggle className="relative z-10 max-sm:hidden" />
+          {/* Chat sits beside the main call to action: outlined, so "Request a consultation" stays the primary button */}
+          <button
+            type="button"
+            onClick={() => openChat()}
+            aria-label="Chat with us"
+            className="relative z-10 inline-flex size-11 items-center justify-center gap-2 rounded-full border border-[#123a9c]/35 text-[0.875rem] font-semibold text-blue-300 transition-colors hover:border-[#123a9c] hover:bg-[#123a9c] hover:text-white sm:size-auto sm:min-h-11 sm:px-5"
+          >
+            <ChatIcon className="size-[18px]" />
+            <span className="hidden sm:inline">Chat</span>
+          </button>
           <Link
             href="/request-a-quote"
-            className="hidden min-h-10 items-center gap-2 rounded-full bg-bone-50 px-5 text-[0.875rem] font-medium text-ink-950 transition-colors hover:bg-bone-200 sm:inline-flex xl:ml-4"
+            className="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-signal-500 px-5 text-[0.875rem] font-semibold text-white transition-colors hover:bg-signal-600 md:inline-flex"
           >
             Request a consultation
           </Link>
           <button
             type="button"
-            className="relative z-10 grid size-11 place-items-center rounded-full border border-bone-50/15 lg:hidden"
+            className="relative z-10 grid size-11 place-items-center rounded-full border border-bone-50/15 xl:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -188,7 +182,7 @@ export function Header() {
       <div
         id="mobile-menu"
         className={cx(
-          "fixed inset-x-0 bottom-0 top-[var(--header-h)] overflow-y-auto bg-ink-950 transition-[opacity,visibility] duration-300 lg:hidden",
+          "fixed inset-x-0 bottom-0 top-[var(--header-h)] overflow-y-auto bg-ink-950 transition-[opacity,visibility] duration-300 xl:hidden",
           mobileOpen ? "visible opacity-100" : "invisible opacity-0",
         )}
         data-lenis-prevent
@@ -217,9 +211,24 @@ export function Header() {
             ))}
           </ul>
           <div className="grid gap-4">
+            <div className="flex items-center justify-between sm:hidden">
+              <span className="text-mist-300">Light / dark</span>
+              <ThemeToggle />
+            </div>
             <Link href="/request-a-quote" className="inline-flex min-h-12 items-center justify-center rounded-full bg-signal-500 font-medium text-white">
               Request a consultation
             </Link>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                openChat();
+              }}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#123a9c]/35 font-medium text-blue-300"
+            >
+              <ChatIcon className="size-[18px]" />
+              Chat with us
+            </button>
             <a href={`tel:${company.phones.tollFree.tel}`} className="text-center font-mono text-sm text-mist-300">
               Call {company.phones.tollFree.display}
             </a>
